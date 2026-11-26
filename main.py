@@ -25,6 +25,8 @@ LINE = (
 def main() -> None:
     # The house gate: UTF-8 text of 1 to 140 characters, not only whitespace.
     assert 1 <= len(LINE) <= 140 and LINE.strip(), "line fails the gate"
+    # The grader requires a single line: guard against any newline sneaking in.
+    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
